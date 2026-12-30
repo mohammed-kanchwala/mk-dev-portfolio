@@ -13,23 +13,23 @@ export interface SkillCategory {
   skills: string[];
 }
 
-export interface MetricItem {
+export interface PrincipleItem {
   id: string;
-  value: string;
+  title: string;
   description: string;
-  context: string;
-  iconName: 'Zap' | 'Shield' | 'TrendingUp' | 'Users' | 'CreditCard' | 'Server';
+  color: string;
+  iconName: 'Repeat' | 'ShieldCheck' | 'Undo2';
 }
 
 export interface Profile {
   name: string;
   title: string;
   location: string;
-  phone: string;
   email: string;
   linkedin: string;
   github: string;
   leetcode: string;
+  resume: string;
   summary: string;
 }
 

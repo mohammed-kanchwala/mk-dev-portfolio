@@ -13,9 +13,13 @@ const COLORS = {
   backend: '#818cf8', // indigo-400
   devops: '#f472b6', // pink-400
   tools: '#34d399', // emerald-400
+  ai: '#fbbf24', // amber-400
   text: '#cbd5e1', // slate-300
   line: '#334155', // slate-700
 };
+
+// One per entry in SKILLS, in the same order
+const CATEGORY_COLORS: (keyof typeof COLORS)[] = ['frontend', 'backend', 'devops', 'tools', 'ai'];
 
 const Skills: React.FC<SkillsProps> = ({ selectedSkill, onSkillSelect }) => {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -35,7 +39,7 @@ const Skills: React.FC<SkillsProps> = ({ selectedSkill, onSkillSelect }) => {
     const links: any[] = [];
 
     SKILLS.forEach((cat, idx) => {
-      const colorKey = idx === 0 ? 'frontend' : idx === 1 ? 'backend' : idx === 2 ? 'devops' : 'tools';
+      const colorKey = CATEGORY_COLORS[idx];
       
       // Category Node
       nodes.push({ 
@@ -166,7 +170,8 @@ const Skills: React.FC<SkillsProps> = ({ selectedSkill, onSkillSelect }) => {
       "Core & Frontend": { x: width * 0.25, y: height * 0.25 },
       "Backend & Database": { x: width * 0.75, y: height * 0.25 },
       "DevOps & Cloud": { x: width * 0.25, y: height * 0.75 },
-      "Practices & Tools": { x: width * 0.75, y: height * 0.75 }
+      "Practices & Tools": { x: width * 0.75, y: height * 0.75 },
+      "AI & Agents": { x: width * 0.5, y: height * 0.5 }
     };
 
     d3.select(svgRef.current).selectAll("*").remove();
@@ -236,6 +241,12 @@ const Skills: React.FC<SkillsProps> = ({ selectedSkill, onSkillSelect }) => {
       .force("y", d3.forceY((d: any) => centers[d.category]?.y || height / 2).strength(0.06));
 
     simulation.on("tick", () => {
+      // Keep every node, and most of its label, inside the frame
+      nodes.forEach((d: any) => {
+        d.x = Math.max(d.radius + 8, Math.min(width - 110, d.x));
+        d.y = Math.max(d.radius + 8, Math.min(height - d.radius - 8, d.y));
+      });
+
       link
         .attr("x1", (d: any) => d.source.x)
         .attr("y1", (d: any) => d.source.y)
@@ -329,7 +340,7 @@ const Skills: React.FC<SkillsProps> = ({ selectedSkill, onSkillSelect }) => {
         </div>
 
         {/* Category List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {SKILLS.map((category, catIndex) => (
             <div 
               key={catIndex} 
@@ -338,7 +349,7 @@ const Skills: React.FC<SkillsProps> = ({ selectedSkill, onSkillSelect }) => {
             >
               <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider border-b border-slate-800 pb-3 flex items-center gap-3">
                 <div className={`w-2 h-2 rounded-full shadow-[0_0_8px_currentColor]`} 
-                    style={{ color: catIndex === 0 ? COLORS.frontend : catIndex === 1 ? COLORS.backend : catIndex === 2 ? COLORS.devops : COLORS.tools, backgroundColor: 'currentColor' }}></div>
+                    style={{ color: COLORS[CATEGORY_COLORS[catIndex]], backgroundColor: 'currentColor' }}></div>
                 {category.category}
               </h3>
               <div className="flex flex-wrap gap-2">

@@ -10,7 +10,7 @@ interface ProjectsProps {
 const Projects: React.FC<ProjectsProps> = ({ selectedSkill, onSkillSelect }) => {
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
 
-  const filterTags = ["All", "Java", "Spring Boot", "React", "AWS", "Security"];
+  const filterTags = ["All", "Java", "Spring Boot", "React", "TypeScript"];
 
   const filteredProjects = selectedSkill && selectedSkill !== "All"
     ? PROJECTS.filter(project => 
@@ -31,7 +31,7 @@ const Projects: React.FC<ProjectsProps> = ({ selectedSkill, onSkillSelect }) => 
               Featured Projects
             </h2>
             <p className="text-slate-400 max-w-xl">
-              A selection of technical projects demonstrating expertise in full-stack development and cloud architecture.
+              Some of my own projects. The code for all of them is on GitHub.
             </p>
           </div>
           
@@ -68,12 +68,12 @@ const Projects: React.FC<ProjectsProps> = ({ selectedSkill, onSkillSelect }) => 
                   </h3>
                   <div className="flex gap-3">
                     {project.githubUrl && (
-                      <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-white transition-colors p-2 hover:bg-slate-800 rounded-full transform hover:scale-110 duration-200">
+                      <a href={project.githubUrl} aria-label={`${project.title} code on GitHub`} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-white transition-colors p-2 hover:bg-slate-800 rounded-full transform hover:scale-110 duration-200">
                         <Github size={20} />
                       </a>
                     )}
                     {project.demoUrl && (
-                      <a href={project.demoUrl} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-cyan-400 transition-colors p-2 hover:bg-slate-800 rounded-full transform hover:scale-110 duration-200">
+                      <a href={project.demoUrl} aria-label={`Open ${project.title}`} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-cyan-400 transition-colors p-2 hover:bg-slate-800 rounded-full transform hover:scale-110 duration-200">
                         <ExternalLink size={20} />
                       </a>
                     )}

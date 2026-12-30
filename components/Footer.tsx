@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
             <p className="text-white font-bold text-lg">{PROFILE.name}</p>
-            <p className="text-slate-500 text-sm">Building robust, user-centric applications.</p>
+            <p className="text-slate-500 text-sm">Views are my own.</p>
         </div>
         
         <div className="flex items-center gap-6">

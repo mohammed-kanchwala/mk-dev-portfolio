@@ -15,9 +15,6 @@ const Hero: React.FC = () => {
         <div className="flex flex-col md:flex-row items-start justify-between gap-12">
           <div className="flex-1 space-y-8">
             <div className="space-y-4">
-              <div className="inline-flex items-center px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm font-mono font-medium">
-                <span>Open to Work</span>
-              </div>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white">
                 Hello, I'm <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
@@ -68,10 +65,14 @@ const Hero: React.FC = () => {
                 <Mail size={20} />
                 <span>Contact Me</span>
               </a>
-              <button className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-600 text-slate-300 font-medium hover:border-slate-400 hover:text-white transition-all">
+              <a
+                href={PROFILE.resume}
+                download
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-600 text-slate-300 font-medium hover:border-slate-400 hover:text-white transition-all"
+              >
                 <Download size={20} />
                 <span>Download Resume</span>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -92,15 +93,15 @@ const Hero: React.FC = () => {
                 </div>
                 <div className="pl-4">
                   <span className="text-slate-500">exp_years:</span>
-                  <span className="text-orange-400 ml-2">11,</span>
+                  <span className="text-orange-400 ml-2">12,</span>
                 </div>
                 <div className="pl-4">
                   <span className="text-slate-500">focus:</span>
-                  <span className="text-green-400 ml-2">['Fintech', 'Cloud'],</span>
+                  <span className="text-green-400 ml-2">['Banking', 'Payments', 'Ports'],</span>
                 </div>
                  <div className="pl-4">
-                  <span className="text-slate-500">problem_solving:</span>
-                  <span className="text-green-400 ml-2">['LeetCode', 'DSA'],</span>
+                  <span className="text-slate-500">evenings:</span>
+                  <span className="text-green-400 ml-2">['small things with AI'],</span>
                 </div>
                  <div className="pl-4">
                   <span className="text-slate-500">stack:</span>

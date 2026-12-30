@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ImpactMetrics from './components/ImpactMetrics';
+import HowIWork from './components/HowIWork';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
@@ -19,7 +19,7 @@ const App: React.FC = () => {
     <main className="min-h-screen bg-slate-950">
       <Navbar />
       <Hero />
-      <ImpactMetrics />
+      <HowIWork />
       <Projects selectedSkill={selectedSkill} onSkillSelect={handleSkillSelect} />
       <Experience selectedSkill={selectedSkill} />
       <Skills selectedSkill={selectedSkill} onSkillSelect={handleSkillSelect} />

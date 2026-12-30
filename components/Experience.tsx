@@ -1,6 +1,6 @@
 import React from 'react';
-import { Calendar, MapPin, CheckCircle2, Filter } from 'lucide-react';
-import { EXPERIENCE } from '../constants';
+import { Calendar, MapPin, CheckCircle2, Filter, GraduationCap, Award } from 'lucide-react';
+import { EXPERIENCE, EDUCATION } from '../constants';
 
 interface ExperienceProps {
   selectedSkill: string | null;
@@ -14,7 +14,7 @@ const Experience: React.FC<ExperienceProps> = ({ selectedSkill }) => {
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Work Experience</h2>
             <p className="text-slate-400">
-              Over a decade of engineering excellence across global organizations.
+              12 years in banking, payments and ports.
             </p>
           </div>
           {selectedSkill && (
@@ -59,7 +59,7 @@ const Experience: React.FC<ExperienceProps> = ({ selectedSkill }) => {
                       <span>{job.location}</span>
                     </div>
                     {/* Tags display */}
-                    <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-slate-800/50">
+                    {job.tags.length > 0 && <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-slate-800/50">
                       {job.tags.slice(0, 4).map(tag => (
                         <span 
                           key={tag} 
@@ -73,10 +73,10 @@ const Experience: React.FC<ExperienceProps> = ({ selectedSkill }) => {
                         </span>
                       ))}
                       {job.tags.length > 4 && <span className="text-xs text-slate-600 py-1">+{job.tags.length - 4}</span>}
-                    </div>
+                    </div>}
                   </div>
 
-                  <div className="lg:w-2/3 border-t lg:border-t-0 lg:border-l border-slate-800 pt-4 lg:pt-0 lg:pl-6">
+                  {job.achievements.length > 0 && <div className="lg:w-2/3 border-t lg:border-t-0 lg:border-l border-slate-800 pt-4 lg:pt-0 lg:pl-6">
                     <ul className="space-y-4">
                       {job.achievements.map((achievement, i) => (
                         <li key={i} className="flex items-start gap-3">
@@ -89,11 +89,29 @@ const Experience: React.FC<ExperienceProps> = ({ selectedSkill }) => {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </div>}
                 </div>
               </div>
             );
           })}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 md:pl-24">
+          <div className="flex items-start gap-4 p-6 rounded-2xl border border-slate-700 bg-slate-950">
+            <GraduationCap size={24} className="text-cyan-500 flex-shrink-0" />
+            <div>
+              <h3 className="text-white font-bold">{EDUCATION.degree}</h3>
+              <p className="text-slate-400 text-sm mt-1">{EDUCATION.school}</p>
+              <p className="text-slate-400 text-sm">{EDUCATION.period}</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-4 p-6 rounded-2xl border border-slate-700 bg-slate-950">
+            <Award size={24} className="text-cyan-500 flex-shrink-0" />
+            <div>
+              <h3 className="text-white font-bold">{EDUCATION.certification}</h3>
+              <p className="text-slate-400 text-sm mt-1">Certification</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
